@@ -1,0 +1,1 @@
+export const headerlist = [{ src: "/", title: "Home" }, { src: "/contact", title: "Contact" }];
