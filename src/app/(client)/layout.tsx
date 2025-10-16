@@ -5,6 +5,9 @@ import Footer from "@/components/Footer";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { ThemeContextProvider, useThemeContext } from "@/theme/ThemeContextProvider";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { getQueryClient } from "@/lib/queryClient";
+import Providers from "./Providers";
 
 
 
@@ -19,7 +22,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
 
+
+
   return (
+    <Providers>
     <ThemeContextProvider>
     <ClerkProvider>
           <div className="flex flex-col min-h-screen">
@@ -30,5 +36,6 @@ export default function RootLayout({
           </div>
       </ClerkProvider>
       </ThemeContextProvider>
+      </Providers>
   );
 }

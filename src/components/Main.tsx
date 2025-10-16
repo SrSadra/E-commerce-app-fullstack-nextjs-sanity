@@ -1,10 +1,29 @@
 import React from 'react'
 import Homebanner from './Homebanner';
+import ProductGrid from './ProductGrid';
+// import getQueryClient from '@/lib/queryClient';
+import { categoriesData } from '@/constants/footerList';
+import { fetchCategoriesData } from '@/lib/actions';
+import {dehydrate, HydrationBoundary} from "@tanstack/react-query"
+import { getQueryClient } from '@/lib/queryClient';
 
-const Main = () => {
+const Main = async () => {
+  const defaultCategory = categoriesData[0].title || "";
+  const queryClient = getQueryClient();
+  await queryClient.prefetchQuery(
+    {
+      queryKey: ["products", defaultCategory],
+      queryFn: () => fetchCategoriesData(defaultCategory)
+    }
+  )
   return (
-    <div className=''>
+    <div className='mx-10 lg:mx-24'>
       <Homebanner />
+      <div className='py-12'>
+        <HydrationBoundary state={dehydrate(queryClient)}>
+          <ProductGrid />
+          </HydrationBoundary>
+      </div>
     </div>
   )
 }

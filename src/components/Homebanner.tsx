@@ -25,7 +25,7 @@ const items = [
 ];
 const Homebanner = () => {
   return (
-    <Carousel className='h-80 my-16 md:py-0 rounded-lg mx-10 lg:mx-24' fullHeightHover={false} indicators={true} animation='slide' duration={400}>
+    <Carousel className='h-80 my-16 md:py-0 rounded-lg' fullHeightHover={false} indicators={true} animation='slide' duration={400}>
       {items.map((item) => (
         <div key={item.name} className='h-full'>
           <CarouselItem key={item.name} item={item} />
