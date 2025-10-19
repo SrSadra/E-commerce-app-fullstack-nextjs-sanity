@@ -1,6 +1,6 @@
 "use client";
 
-import { createTheme, PaletteMode } from "@mui/material";
+import { createTheme, PaletteMode, responsiveFontSizes } from "@mui/material";
 import { useMemo, useState } from "react"
 import { getDesignToken } from "./theme";
 
@@ -21,7 +21,12 @@ export const useColorTheme = () => {
     //     })
     // }, [mode])// everytime the mode changes we create a new theme
 
-    const modifiedTheme = useMemo(() => createTheme(getDesignToken(mode)) , [mode])
+    const modifiedTheme = useMemo(() => {
+        // Cast to any to avoid strict ThemeOptions mismatch from custom getDesignToken shape,
+        // then apply responsive fonts to the created theme.
+        const theme = createTheme(getDesignToken(mode) as any);
+        return responsiveFontSizes(theme);
+    }, [mode]);
 
     return {
         theme: modifiedTheme,

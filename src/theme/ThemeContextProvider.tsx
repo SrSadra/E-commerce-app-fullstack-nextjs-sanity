@@ -1,7 +1,7 @@
 "use client";
 
 import { createTheme, CssBaseline, PaletteMode, Theme, ThemeProvider } from "@mui/material";
-import { createContext, FC, PropsWithChildren, useContext } from "react";
+import { createContext, FC, PropsWithChildren, useContext, useEffect } from "react";
 import { useColorTheme } from "./useColorTheme";
 
 
@@ -18,6 +18,8 @@ export const ThemeContext = createContext<ThemeProviderType>({ // this prevent u
 })
 
 export const ThemeContextProvider: FC<PropsWithChildren> = ({ children }) => {
+
+
     const value = useColorTheme();
     return (<ThemeContext.Provider value={value}>
         <ThemeProvider theme={value.theme}>

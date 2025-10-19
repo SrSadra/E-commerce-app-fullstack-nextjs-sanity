@@ -1,6 +1,8 @@
-import { PaletteMode } from "@mui/material";
+import { createTheme, PaletteMode } from "@mui/material";
 import { amber, deepOrange, green, grey } from "@mui/material/colors";
 
+
+const baseTheme = createTheme();
 
 export const token = (mode: PaletteMode) => ({
     ...(mode === "light"
@@ -17,15 +19,15 @@ export const token = (mode: PaletteMode) => ({
                 900: "#e0e0e0",
             },
             primary: {
-                900: "#cce5f5",
-                800: "#99cbeb",
-                700: "#66b2e0",
-                600: "#3398d6",
-                500: "#007ecc",
-                400: "#0065a3",
-                300: "#004c7a",
-                200: "#003252",
-                100: "#001929",
+                100: "#0f2922",
+                200: "#1e5245",
+                300: "#2e7c67",
+                400: "#3da58a",
+                500: "#4cceac",
+                600: "#70d8bd",
+                700: "#94e2cd",
+                800: "#b7ebde",
+                900: "#dbf5ee",
             },
             greenAccent: {
                 100: "#0f2922",
@@ -129,15 +131,15 @@ export const getDesignToken = (mode: PaletteMode) => {
             mode,
             ...(mode === "light" ? { // values for light mode
                 // ensure primary is an object with `main` so it matches PaletteOptions
-                primary: { main: colors.primary[500] },
+                primary: { main: colors.primary[400] },
                 divider: colors.greenAccent[200],
                 text: {
                     primary: colors.grey[100],
-                    secondary: colors.primary[500],
+                    secondary: colors.primary[400],
                     light: colors.grey[500]
                 },
                 button: {
-                    primary: colors.greenAccent[200]
+                    primary: colors.primary[400]
                 }
             } : { // values for dark mode
                 // ensure primary is an object with `main` instead of a plain string
@@ -150,6 +152,38 @@ export const getDesignToken = (mode: PaletteMode) => {
                 }
                 // moved/removed custom "button" key — put button styles under `components` if needed
             })
+        },
+        typography: {
+            // ✅ Global responsive typography
+            h3: {
+                fontWeight: 600,
+                fontSize: "0.7rem", // default (xs)
+                [baseTheme.breakpoints.up("sm")]: {
+                    fontSize: "1rem",
+                },
+                [baseTheme.breakpoints.up("md")]: {
+                    fontSize: "3rem",
+                },
+                [baseTheme.breakpoints.up("lg")]: {
+                    fontSize: "4.1rem",
+                },
+            }, h4: {
+                fontWeight: 600,
+                fontSize: "1rem", // xs screens
+                [baseTheme.breakpoints.up("sm")]: {
+                    fontSize: "1.25rem", // ≥600px
+                },
+                [baseTheme.breakpoints.up("md")]: {
+                    fontSize: "1.5rem", // ≥900px
+                },
+                [baseTheme.breakpoints.up("lg")]: {
+                    fontSize: "1.75rem", // ≥1200px
+                },
+                [baseTheme.breakpoints.up("xl")]: {
+                    fontSize: "2rem", // ≥1536px
+                },
+            },
+
         },
         components: {
             MuiButton: {
@@ -178,11 +212,6 @@ export const getDesignToken = (mode: PaletteMode) => {
                     },
                 }
             },
-            MuiTypography: {
-                styleOverrides: {
-
-                }
-            }
         }
     }
 }

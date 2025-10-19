@@ -6,14 +6,15 @@ import { categoriesData } from '@/constants/footerList';
 import { fetchCategoriesData } from '@/lib/actions';
 import {dehydrate, HydrationBoundary} from "@tanstack/react-query"
 import { getQueryClient } from '@/lib/queryClient';
+import { productVariants } from '@/constants/products';
 
 const Main = async () => {
-  const defaultCategory = categoriesData[0].title || "";
+  const defaultVariant = productVariants[0].value || "";
   const queryClient = getQueryClient();
   await queryClient.prefetchQuery(
     {
-      queryKey: ["products", defaultCategory],
-      queryFn: () => fetchCategoriesData(defaultCategory)
+      queryKey: ["products", defaultVariant],
+      queryFn: () => fetchCategoriesData(defaultVariant)
     }
   )
   return (

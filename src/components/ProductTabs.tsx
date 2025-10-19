@@ -1,4 +1,5 @@
 import { categoriesData } from '@/constants/footerList'
+import { productVariants } from '@/constants/products'
 import { Button } from '@mui/material'
 import { green } from '@mui/material/colors'
 import Link from 'next/link'
@@ -13,8 +14,8 @@ const ProductTabs = ({selectedTab , setSelectedTab} : ProductTabsProps & HtmlHTM
   return (
     <div className='flex flex-wrap items-center justify-between'>
           <div className='flex items-center justify-center gap-1.5 md:gap-4 '>
-              {categoriesData.map((category) => (
-              <Button onClick={() => setSelectedTab(category?.title)} key={category.title} variant='outlined' sx={{borderRadius: 5, backgroundColor: selectedTab === category.title ? green[200]: 'text.main' }}>{category.title}</Button>
+              {productVariants.map((productVar) => (
+              <Button onClick={() => setSelectedTab(productVar?.value)} key={productVar.value} variant='outlined' sx={{borderRadius: 5, backgroundColor: selectedTab === productVar.value ? green[200]: 'text.main' }}>{productVar.title}</Button>
           ))}</div>
           <Link href={"/shop"}>See More</Link>
     </div>
