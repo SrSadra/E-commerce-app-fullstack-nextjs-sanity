@@ -15,7 +15,7 @@ const ProductTabs = ({selectedTab , setSelectedTab} : ProductTabsProps & HtmlHTM
     <div className='flex flex-wrap items-center justify-between'>
           <div className='flex items-center justify-center gap-1.5 md:gap-4 '>
               {productVariants.map((productVar) => (
-              <Button onClick={() => setSelectedTab(productVar?.value)} key={productVar.value} variant='outlined' sx={{borderRadius: 5, backgroundColor: selectedTab === productVar.value ? green[200]: 'text.main' }}>{productVar.title}</Button>
+              <Button onClick={() => setSelectedTab(productVar?.value)} key={productVar.value} variant='outlined' sx={{borderRadius: 5, backgroundColor: selectedTab === productVar.value ? green[200]: 'primary.secondary' }}>{productVar.title}</Button>
           ))}</div>
           <Link href={"/shop"}>See More</Link>
     </div>

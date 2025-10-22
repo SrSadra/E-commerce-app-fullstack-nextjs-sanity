@@ -6,6 +6,7 @@ import { Info, StarIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import ProductRatingStar from './ProductRatingStar'
 import { Typography } from '@mui/material'
+import AddToCartButton from './AddToCartButton'
 
 const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: boolean }) => {
     return (
@@ -28,11 +29,14 @@ const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: bool
                     </div>
                 ) : (
                     <div>
-                        <p className="md:text-lg text-xs">{product.price}$</p>
+                            <p className="md:text-lg text-xs">{product.price}$</p>
+                            
                     </div>
                 )}
 
-                {product.stock as number === 0 ? <p className='bg-red-500'>Not Available</p> : (product.stock as number < 5 && <p>Only {product.stock} Left</p> )}
+                {product.stock as number === 0 ? <p className='bg-red-500'>Not Available</p> : (product.stock as number < 5 && <p>Only {product.stock} Left</p>)}
+                
+                <AddToCartButton product={product} hovered={hovered} />
             </div>
             <AnimatePresence>
             {hovered && (
@@ -65,6 +69,7 @@ const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: bool
                     </Link >
                     </div>
             </div>
+            
 
             <motion.div className='fixed bottom-4 left-2'>
                 <ProductRatingStar />

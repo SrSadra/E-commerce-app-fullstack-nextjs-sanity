@@ -8,6 +8,7 @@ import { ThemeContextProvider, useThemeContext } from "@/theme/ThemeContextProvi
 import { QueryClientProvider } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/queryClient";
 import Providers from "./Providers";
+import GlobalAlert from "@/components/GlobalAlert";
 
 
 
@@ -26,16 +27,17 @@ export default function RootLayout({
 
   return (
     <Providers>
-    <ThemeContextProvider>
-    <ClerkProvider>
+      <ThemeContextProvider>
+        <ClerkProvider>
           <div className="flex flex-col min-h-screen">
             <Header />
             <main className="flex-1">{children}</main>
 
             <Footer />
           </div>
-      </ClerkProvider>
+          <GlobalAlert />
+        </ClerkProvider>
       </ThemeContextProvider>
-      </Providers>
+    </Providers>
   );
 }

@@ -131,10 +131,10 @@ export const getDesignToken = (mode: PaletteMode) => {
             mode,
             ...(mode === "light" ? { // values for light mode
                 // ensure primary is an object with `main` so it matches PaletteOptions
-                primary: { main: colors.primary[400] },
+                primary: { main: colors.primary[400], secondary: colors.primary[900] },
                 divider: colors.greenAccent[200],
                 text: {
-                    primary: colors.grey[100],
+                    main: colors.grey[100],
                     secondary: colors.primary[400],
                     light: colors.grey[500]
                 },
@@ -181,6 +181,22 @@ export const getDesignToken = (mode: PaletteMode) => {
                 },
                 [baseTheme.breakpoints.up("xl")]: {
                     fontSize: "2rem", // ≥1536px
+                },
+            },
+            h6: {
+                fontWeight: 500,
+                fontSize: "0.5rem", // xs screens
+                [baseTheme.breakpoints.up("sm")]: {
+                    fontSize: "0.65rem", // ≥600px
+                },
+                [baseTheme.breakpoints.up("md")]: {
+                    fontSize: "0.8rem", // ≥900px
+                },
+                [baseTheme.breakpoints.up("lg")]: {
+                    fontSize: "1rem", // ≥1200px
+                },
+                [baseTheme.breakpoints.up("xl")]: {
+                    fontSize: "1.1rem", // ≥1536px
                 },
             },
 

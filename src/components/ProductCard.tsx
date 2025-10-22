@@ -13,7 +13,7 @@ const ProductCard = ({ product }: { product: Product }) => {
 
   return (
     <motion.div
-      className="relative group overflow-hidden rounded-md cursor-pointer h-[220px] md:h-[400px]"
+      className="relative group overflow-hidden rounded-md cursor-pointer h-[220px] md:h-[490px]"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
