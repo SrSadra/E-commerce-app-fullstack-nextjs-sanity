@@ -63,7 +63,7 @@ const ProductGrid = () => {
                                     transition={{ type: "spring", stiffness: 120, damping: 20 }}>
                                     {data.map((product: Product) => (
                                         <AnimatePresence key={product._id}>
-                                        <motion.div initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} transition={{duration:1}} className='flex items-center justify-center rounded-lg shadow'>
+                                        <motion.div initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} transition={{duration:1}} className='flex items-center justify-center rounded-lg shadow '>
                                             <ProductCard product={product}/>
                                             </motion.div>
                                         </AnimatePresence>

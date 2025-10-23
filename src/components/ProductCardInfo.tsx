@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import { internalGroqTypeReferenceTo, Product } from '../../sanity.types'
 import AddWishlist from './AddWishlist'
@@ -7,20 +9,23 @@ import { AnimatePresence, motion } from 'motion/react'
 import ProductRatingStar from './ProductRatingStar'
 import { Typography } from '@mui/material'
 import AddToCartButton from './AddToCartButton'
+import { useThemeContext } from '@/theme/ThemeContextProvider';
 
 const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: boolean }) => {
+    const { theme, mode } = useThemeContext();
     return (
         <motion.div
             initial={{ y: "70%"}}
             animate={hovered ? { y: 0 } : { y: "70%" }}
             transition={{ type: "spring", stiffness: 200, damping: 25 }}
-            className="absolute bottom-0 left-0 w-full h-full bg-neutral-200/90 hover:backdrop-blur-md justify-between p-4 rounded-md"
+            className="absolute bottom-0 left-0 w-full h-full hover:backdrop-blur-md justify-between p-4 rounded-md"
+            style={{ backgroundColor: mode === "light"? theme.palette.grey[100] : theme.palette.grey[800]}}
         >
             <div className='flex flex-col'>
-                <Typography component={"h4"} variant='h4' className=' font-semibold max-w-xl'>{product.name}</Typography>
+                <Typography component={"h4"} variant='h4' className=' font-semibold max-w-xl' sx={{ color: 'primary.secondary' }}>{product.name}</Typography>
                 {product.price != null && product.discount && product.discount !== 0 ? (
                     <div className="flex justify-between items-center mt-2">
-                        <p className="line-through text-gray-500 md:text-md text-xs">
+                        <p className="line-throughmd:text-md text-xs" style={{ color: mode === "light" ? theme.palette.grey[700] : theme.palette.grey[300] }}>
                             ${product.price}
                         </p>
                         <p className="text-red-600 font-semibold md:text-md text-xs">
@@ -29,7 +34,7 @@ const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: bool
                     </div>
                 ) : (
                     <div>
-                            <p className="md:text-lg text-xs">{product.price}$</p>
+                            <p className="md:text-lg text-xs" style={{ color: mode === "light" ? theme.palette.grey[700] : theme.palette.grey[300] }}>{product.price}$</p>
                             
                     </div>
                 )}

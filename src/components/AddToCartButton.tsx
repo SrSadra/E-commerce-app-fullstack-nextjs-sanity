@@ -3,7 +3,7 @@
 import { MinusIcon, PlusIcon, ShoppingBag } from 'lucide-react'
 import React, { HtmlHTMLAttributes, useState } from 'react'
 import { Product } from '../../sanity.types'
-import { Alert, Button, Snackbar, Typography } from '@mui/material'
+import { Alert, Button, colors, Snackbar, Typography } from '@mui/material'
 import { PriceFormatter } from '@/lib/utils'
 import { useBoundStore } from '@/store/Store';
 
@@ -57,7 +57,7 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
     return (
         <>
             {!isAdded ? (
-                <Button disabled={isOutStock} className='flex flex-row mb-2 mx-5' sx={{ backgroundColor: "text.secondary", color: "text.main" }} onClick={handleAddToCart}>
+                <Button disabled={isOutStock} className='flex flex-row mb-2 mx-5' sx={{ backgroundColor: colors.teal[300], color: "text.primary" }} onClick={handleAddToCart}>
                     <ShoppingBag />
                     {isOutStock ? "Not Available" : "Buy"}
                 </Button>

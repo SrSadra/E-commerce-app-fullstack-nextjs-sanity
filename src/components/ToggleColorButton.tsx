@@ -1,3 +1,5 @@
+"use client";
+
 import { useThemeContext } from '@/theme/ThemeContextProvider'
 import { Brightness4, Brightness7 } from '@mui/icons-material';
 import { Box, IconButton } from '@mui/material'

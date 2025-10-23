@@ -1,6 +1,7 @@
 'use client';
 
 import { token } from '@/theme/theme';
+import { useThemeContext } from '@/theme/ThemeContextProvider';
 import { useTheme } from '@mui/material';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import React from 'react'
@@ -45,13 +46,14 @@ const data: ContactItemData[] = [
 const FooterTop = () => {
     const theme = useTheme();
     const colors = token(theme.palette.mode);
+    const {theme: themeTmp} = useThemeContext()
 
   return (
     <div className={`grid grid-cols-2 lg:grid-cols-4 gap-8 border-t-2 border-b-2 `} style={{borderTopColor: colors.primary[600] , borderBottomColor: colors.primary[600]}}>
           {data.map((item, ind) => (
               <div key={ind} className='flex flex-row justify-center items-center gap-2 p-4'>
                   {item.icon}
-                  <div>
+                  <div style={{color: theme.palette.primary.secondary}}>
                       <h3>{item.title}</h3>
                       <p>{item.subtitle}</p>
                   </div>

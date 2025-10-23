@@ -10,12 +10,14 @@ import MobileHeader from './MobileHeader'
 import { currentUser } from '@clerk/nextjs/server'
 import { ClerkLoaded, SignedIn } from '@clerk/nextjs'
 import SignIn from './SignIn'
+import ToggleColorButton from './ToggleColorButton'
+import HeaderLayout from './HeaderLayout'
 
 const Header = async () => {
   const user = await currentUser();
 
   return (
-    <header className='py-5 bg-white drop-shadow-2xl'>
+    <HeaderLayout>
       <Container className='flex justify-between items-center mx-4'>
         <div className='flex justify-start items-center gap-2.5 md:gap-0'>
           <MobileHeader />
@@ -23,6 +25,7 @@ const Header = async () => {
         </div>
         
         <HeaderMenu />
+        <ToggleColorButton />
         <div className='flex w-auto md:w-1/3 items-center justify-end gap-6'>
           <Searchbar />
           <CartIcon />
@@ -34,7 +37,7 @@ const Header = async () => {
           </ClerkLoaded>
         </div>
       </Container>
-    </header>
+    </HeaderLayout>
   )
 }
 
