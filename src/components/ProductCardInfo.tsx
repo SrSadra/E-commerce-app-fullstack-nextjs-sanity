@@ -60,7 +60,7 @@ const ProductCardInfo = ({ product, hovered }: { product: Product, hovered: bool
             {/* Bottom Section */}
             <div className="absolute top-4 right-2">
                 <div className='flex flex-col items-center justify-center'>
-                <AddWishlist />
+                <AddWishlist product={product}/>
                 <Link
                     href={`/product/${product.slug?.current}`}
                     className="p-1 rounded-full bg-neutral-300 hover:bg-neutral-400 transition"

@@ -21,14 +21,11 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
     //product.price * (product.price - product.discount) / 100
     const addToCart = useBoundStore((state) => state.addItem);
     const itemCount = useBoundStore((state) => state.getItemCount(product._id));
+    const removeFromCart = useBoundStore((state) => state.removeItem);
     const { showAlert } = useBoundStore();
 
 
     const handleAddToCart = () => {
-        console.log('it', itemCount);
-        console.log('st', product.stock);
-        
-        
         if (product.stock as number > itemCount) {
             setIsAdded(true);
             setQuantity(1);
@@ -39,14 +36,21 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
     }
 
     const handleAddQuantity = () => {
-        setQuantity(prev => prev + 1);
+        if (itemCount < (product.stock as number)) {
+            setQuantity(prev => prev + 1);
+            addToCart(product);
+        } else {
+            showAlert('You can not add more than stock', "error");
+        }
     }
 
     const handleRemoveQuantity = () => {
-        if (quantity == 1) {
-            
-        }
         setQuantity(prev => prev - 1);
+        removeFromCart(product._id);
+        if (quantity == 1) {
+            setIsAdded(false);
+        }
+        
     }
 
 
@@ -59,18 +63,23 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
                 </Button>
             ) : (
                 <div className='flex flex-col '>
-                        <div className='flex justify-between'>
-                            <Typography variant='h6'>Quantity</Typography>
-                            <div className='flex flex-row gap-1'>
-                                <PlusIcon onClick={handleAddQuantity} size={20}/>
-                                <p className='text-xl'>{quantity}</p>
-                                <MinusIcon onClick={handleRemoveQuantity} size={20}/>
-                            </div>
+                    <div className='flex justify-between'>
+                        <Typography variant='h6'>Quantity</Typography>
+                        <div className='flex flex-row gap-1'>
+                            <button onClick={handleAddQuantity} disabled={itemCount >= (product.stock as number)}>
+                                <PlusIcon  size={20} />
+                            </button>
+                            <p className='text-xl'>{quantity}</p>
+                            <button onClick={handleRemoveQuantity} disabled={itemCount <= 0}>
+                                <MinusIcon  size={20} />
+                            </button>
+
                         </div>
-                        <div className='flex justify-between'>
-                            <Typography variant='h6' className='uppercase'>Sum</Typography>
-                            <Typography variant='h6' className='uppercase'>{(product.price && product.discount !== undefined) ? ((product.price * (100 - product.discount) / 100) * quantity) : 0}$</Typography>
-                        </div>
+                    </div>
+                    <div className='flex justify-between'>
+                        <Typography variant='h6' className='uppercase'>Sum</Typography>
+                        <Typography variant='h6' className='uppercase'>{(product.price && product.discount !== undefined) ? ((product.price * (100 - product.discount) / 100) * quantity) : 0}$</Typography>
+                    </div>
                 </div>
             )}
         </>
