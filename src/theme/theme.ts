@@ -238,7 +238,7 @@ export const getDesignToken = (mode: PaletteMode) => {
 
                     },
                     containedPrimary: {
-                        backgroundColor: mode === "light" ? teal[500] : teal[300],
+                        backgroundColor:teal[500],
                         color: mode === "light" ? "#fff" : grey[900],
                         "&:hover": {
                             backgroundColor: mode === "light" ? teal[700] : teal[400],
