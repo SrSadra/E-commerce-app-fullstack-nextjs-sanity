@@ -31,9 +31,9 @@ export default function RootLayout({
     <Providers>
       <ThemeContextProvider>
         <ClerkProvider>
-          <div className="flex flex-col min-h-screen">
+          <div >
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="pt-24">{children}</main>
 
             <Footer />
           </div>

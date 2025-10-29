@@ -8,7 +8,7 @@ const HeaderLayout = ({ children }: HtmlHTMLAttributes<HTMLHeadElement>) => {
     const {theme} = useThemeContext();
 
   return (
-      <header className='py-5  drop-shadow-2xl' style={{ backgroundColor: theme.palette.primary.main}}>
+    <header className='fixed py-5 top-0 left-0 w-full drop-shadow-2xl  z-50' style={{ backgroundColor: theme.palette.primary.main}}>
       {children}
     </header>
   )

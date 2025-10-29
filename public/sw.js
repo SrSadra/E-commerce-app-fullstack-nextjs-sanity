@@ -14,7 +14,8 @@ self.addEventListener("install", (event) => { // we created a cache and put all 
             // "/about",
             "./manifest.json",
             "./offline.html",
-            "./insta.png"
+            "./insta.png",
+            "./shop-logo.jpg"
             // "icon-blb.jpg"
         ])
     }).then(() => {
@@ -25,7 +26,7 @@ self.addEventListener("install", (event) => { // we created a cache and put all 
     )
 });
 
-self.addEventListener("activate", () => { // in this stage older caches will be deleted
+self.addEventListener("activate", (event) => { // in this stage older caches will be deleted
     console.log("service worker activating...");
 
     (event).waitUntil(
@@ -43,64 +44,80 @@ self.addEventListener("fetch", (event) => { // when service worker is activated 
     console.log("service worker fetching...");
 
     const { request } = event;
-    
-    if (request.method !== "GET") { //bc we want to use and process cached data every method other than get is ignored
-        return;
-    }
 
-    // if (request.mode === 'navigate') {// if user clicks on link or changes the url
-        (event).respondWith(handleNavigateReq(request)) // dont send the req to network instead use caching strategy for responding
-    // }
+  // Only handle GET requests
+  if (request.method !== "GET") return;
 
-    // // ✅ Cache CSS, JS, and image requests dynamically
-    // event.respondWith(
-    // caches.match(request).then((cachedRes) => {
-    //   return (
-    //     cachedRes ||
-    //     fetch(request)
-    //       .then((networkRes) => {
-    //         if (networkRes && networkRes.status === 200) {
-    //           const cloned = networkRes.clone();
-    //           caches.open(AppShellCache).then((cache) => cache.put(request, cloned));
-    //         }
-    //         return networkRes;
-    //       })
-    //       .catch(() => {
-    //         // Optionally return something else if offline and not found
-    //         if (request.destination === "document") {
-    //           return caches.match("/offline.html");
-    //         }
-    //       })
-    //   );
-    // })
-//   );
+  event.respondWith(
+      (async () => {
+          
+      // Handle navigation requests (like visiting "/" or links), for / also is considered as navigate
+      if (request.mode === "navigate") {
+          try {
+            
+          const networkRes = await fetch(request);
+          const cache = await caches.open(AppShellCache);
+          cache.put(request, networkRes.clone());
+          return networkRes;
+        } catch (err) {
+          console.warn("Network failed, serving offline page:", err);
+          const offlinePage = await caches.match("/offline.html");
+          return offlinePage || new Response("Offline page not found", { status: 404 });
+        }
+      }
+
+      // 🧩 For assets (CSS, JS, images)
+      const cached = await caches.match(request);
+      if (cached) return cached;
+
+      try {
+        const networkRes = await fetch(request);
+        if (networkRes && networkRes.status === 200) {
+          const cache = await caches.open(AppShellCache);
+          cache.put(request, networkRes.clone());
+        }
+        return networkRes;
+      } catch (err) {
+        // If offline and not found, optional fallback for images etc.
+        if (request.destination === "image") {
+          return caches.match("/shop-logo.jpg");
+        }
+        return new Response("Offline", { status: 503 });
+      }
+    })()
+  );
 });
 
 
 
 async function handleNavigateReq(request) {
-  try {
+    alert("here")
+    try {
+    
+        // If it's not the home page, serve cached response if available
+    const cachedRes = await caches.match(request);
+    if (cachedRes) return cachedRes;
     // Try fetching from network first (network-first strategy)
     const networkRes = await fetch(request);
     if (networkRes.ok) {
       const cache = await caches.open(AppShellCache);
       cache.put(request, networkRes.clone());
       return networkRes;
+        }
+        // Offline fallback specifically for home route
+    const url = new URL(request.url);
+    if (url.pathname === "/") {
+    
+      const offlinePage = await caches.match("/offline.html");
+      if (offlinePage) return offlinePage;
     }
     throw new Error("Network response not ok");
   } catch (err) {
     console.warn("Network failed, using offline fallback for:", request.url);
 
-    // Offline fallback specifically for home route
-    const url = new URL(request.url);
-    if (url.pathname === "/") {
-      const offlinePage = await caches.match("/offline.html");
-      if (offlinePage) return offlinePage;
-    }
 
-    // If it's not the home page, serve cached response if available
-    const cachedRes = await caches.match(request);
-    if (cachedRes) return cachedRes;
+
+
 
     // As a last resort, fallback to offline.html
     return caches.match("/offline.html");

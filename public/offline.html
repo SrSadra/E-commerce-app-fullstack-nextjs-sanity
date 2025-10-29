@@ -7,8 +7,18 @@
     <title>Offline - PWA Demo</title>
     <style>
     /* ===== Footer Container ===== */
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top:5%;
+        margin-bottom: 5%;
+      }
+
     #insta-logo {
-        size: "20px";
+        /* width: "5px";
+        height: "5px"; */
     }
 
     .footer {
@@ -22,6 +32,10 @@
       grid-template-columns: 1fr;
       gap: 1.25rem;
       margin: 1.25rem 2.5rem;
+    }
+
+    .footer-container h2, .footer-container h3 {
+      color: #4cceac;
     }
 
     @media (min-width: 768px) {
@@ -60,7 +74,7 @@
     }
 
     .footer-list a:hover {
-      color: #1976d2;
+      color: #4cceac;
     }
 
     /* ===== Newsletter Section ===== */
@@ -95,7 +109,7 @@
       width: 100%;
       max-width: 28rem;
       padding: 0.6rem 1rem;
-      background-color: #1976d2;
+      background-color: #4cceac;
       color: white;
       border: none;
       border-radius: 0.5rem;
@@ -105,7 +119,7 @@
     }
 
     .newsletter-button:hover {
-      background-color: #1259a8;
+      background-color: #4cceac;
     }
 
     /* ===== FooterTop ===== */
@@ -113,8 +127,8 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
-      border-top: 2px solid #1976d2;
-      border-bottom: 2px solid #1976d2;
+      border-top: 2px solid #4cceac;
+      border-bottom: 2px solid #4cceac;
       padding: 1rem 0;
     }
 
@@ -140,7 +154,7 @@
     }
 
     .footer-top-item:hover svg {
-      color: #1976d2;
+      color: #4cceac;
     }
 
     .footer-top-item h3 {
@@ -159,16 +173,18 @@
 
 <body>
     <div class="container">
-        <div class="icon">📶</div>
-        <h1>You're Offline</h1>
-        <p>
+        <h1>📶 You're Offline</h1>
+        <div>
+          <p>
             This page isn't available offline. Please check your internet connection
             and try again.
-        </p>
-        <p>
+          </p>
+          <p>
             You can still navigate to pages that were previously visited while
             online.
-        </p>
+          </p>
+        </div>
+
         <a href="/" class="back-btn">Try Again</a>
     </div>
     <footer class="footer">
@@ -226,9 +242,9 @@
                 <h2>Shopcart</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                 <div class="social-media">
-                    <img id="insta-logo" src="./insta.png"> <a href="#">Instagram</a></img> |
-                    <a href="#">Twitter</a> |
-                    <a href="#">Instagram</a>
+                    <a href="#"><img id="insta-logo" src="./insta.png" width="20px"> </img></a>
+                    <a href="#"><img id="github-logo" src="./github-logo.png" width="20px"> </img></a>
+                    <!-- <img id="insta-logo" src="./insta.png" width="20px"> <a href="#"></a></img> -->
                 </div>
             </div>
     

@@ -1,4 +1,4 @@
-
+"use client";
 
 import React from 'react'
 import Container from './Container'
@@ -8,13 +8,13 @@ import Searchbar from './Searchbar'
 import CartIcon from './CartIcon'
 import MobileHeader from './MobileHeader'
 import { currentUser } from '@clerk/nextjs/server'
-import { ClerkLoaded, SignedIn } from '@clerk/nextjs'
+import { ClerkLoaded, SignedIn, useUser } from '@clerk/nextjs'
 import SignIn from './SignIn'
 import ToggleColorButton from './ToggleColorButton'
 import HeaderLayout from './HeaderLayout'
 
-const Header = async () => {
-  const user = await currentUser();
+const Header = () => {
+  const { user, isSignedIn } = useUser();
 
   return (
     <HeaderLayout>
