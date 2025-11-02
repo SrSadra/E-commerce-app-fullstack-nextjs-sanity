@@ -1,7 +1,12 @@
+"use client";
+
 import { useBoundStore } from '@/store/Store'
-import { Heart } from 'lucide-react'
 import React, { MouseEvent, useEffect, useState } from 'react'
 import { Product } from '../../sanity.types'
+import { Favorite } from '@mui/icons-material';
+import { IconButton, Tooltip, useTheme } from '@mui/material';
+import { token } from '@/theme/theme';
+import { red } from '@mui/material/colors';
 
 
 type Props = {
@@ -11,7 +16,8 @@ const AddWishlist = ({ product }: Props) => {
   const { addToFavorite, favoriteProduct, showAlert } = useBoundStore();
   //const { showAlert } = useBoundStore();// to prevents rerendering
   const [existingProduct, setExistingProduct] = useState<null | Product>(null);
-
+  const theme = useTheme();
+  const colors = token(theme.palette.mode);
   useEffect(() => {
     const productWishlist = favoriteProduct.find((prd) => prd._id === product._id);
     setExistingProduct(productWishlist || null);
@@ -24,13 +30,15 @@ const AddWishlist = ({ product }: Props) => {
         showAlert(existingProduct ? "Removed from wishlist" : "Added To wishlist", "success");
       })
     }
- 
+
   }
 
   return (
-    <div className=' rounded-full p-1 hover:cursor-pointer' onClick={handleAddWishlist}>
-      <Heart className='md:text-xl text-sm transition duration-500' fill={existingProduct ? "red" : "none"} stroke={existingProduct ? 'red' : "black"} />
-    </div>
+    <Tooltip title="Add To Your Favorite">
+    <div className=' rounded-full hover:cursor-pointer' onClick={handleAddWishlist}>
+        <Favorite className='p-1 rounded-full  ' sx={{ fontSize: 30, backgroundColor: colors.grey[900], fill: existingProduct ? red[500] :colors.grey[900] , stroke: colors.grey[100], ":hover": { backgroundColor: colors.grey[700] } }} stroke={existingProduct ? 'red' : "black"} />
+      </div>
+      </Tooltip>
   )
 }
 

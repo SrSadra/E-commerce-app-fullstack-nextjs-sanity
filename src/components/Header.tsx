@@ -31,7 +31,7 @@ const Header = async () => {
           <CartIcon />
           <ClerkLoaded> {/*guarntees if clerk object is loaded. */}
             <SignedIn>
-              <button>signed in</button>
+              <button>{user?.username}</button>
             </SignedIn>
             {!user && (<SignIn />)}
           </ClerkLoaded>

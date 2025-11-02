@@ -1,4 +1,5 @@
 import { client } from "@/sanity/lib/client";
+import { Address } from "../../sanity.types";
 
 export const fetchCategoriesData = async (categoryName: string) => {
     try {
@@ -20,5 +21,31 @@ export const fetchCategoriesData = async (categoryName: string) => {
     catch (e) {
         console.log(e);
         throw new Error("Failed to fetch products");
+    }
+}
+
+
+export const fetchDeliveryAddresses = async (): Promise<{defaultAddress: Address , addresses: Address[]} | null> => {
+    try {
+        
+      const query = `*[_type=="address"] | order(publishedAt desc)`;
+        const data = await client.fetch(query);
+        console.log("data", data);
+    //   setAddresses(data);
+      const defaultAddress = data.find((addr: Address) => addr.default);
+    //   if (defaultAddress) {
+    //     setSelectedAddress(defaultAddress);
+    //   } else if (data.length > 0) {
+    //     setSelectedAddress(data[0]); // Optional: select first address if no default
+        //   }
+        
+        
+        return {
+            defaultAddress,
+            addresses : data
+        }
+    } catch (error) {
+        console.log("Addresses fetching error:", error);
+        return null;
     }
 }

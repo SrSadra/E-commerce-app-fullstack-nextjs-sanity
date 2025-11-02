@@ -1,7 +1,7 @@
 "use client";
 
 import { MinusIcon, PlusIcon, ShoppingBag } from 'lucide-react'
-import React, { HtmlHTMLAttributes, useState } from 'react'
+import React, { HtmlHTMLAttributes, useEffect, useState } from 'react'
 import { Product } from '../../sanity.types'
 import { Alert, Button, colors, Snackbar, Typography } from '@mui/material'
 import { PriceFormatter } from '@/lib/utils'
@@ -19,10 +19,16 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
     const [quantity, setQuantity] = useState(0);
     //const productPrice = PriceFormatter(product.price);
     //product.price * (product.price - product.discount) / 100
-    const addToCart = useBoundStore((state) => state.addItem);
     const itemCount = useBoundStore((state) => state.getItemCount(product._id));
-    const removeFromCart = useBoundStore((state) => state.removeItem);
-    const { showAlert } = useBoundStore();
+    const { showAlert, getGroupedItems, addItem: addToCart, removeItem: removeFromCart, getItemCount } = useBoundStore();
+    const groupedItems = getGroupedItems();
+    const addedProducts = groupedItems.map((item) => item.product);
+
+    useEffect(() => {
+        const founded = addedProducts.find((prod) => prod._id === product._id);
+        setIsAdded(!!founded);
+        setQuantity(getItemCount(product._id));
+    }, [addedProducts, product, getItemCount])
 
 
     const handleAddToCart = () => {

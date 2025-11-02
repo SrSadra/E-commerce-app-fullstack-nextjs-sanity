@@ -46,7 +46,7 @@ const Footer = () => {
             </ul>
           </div>
           <div className='space-y-2'>
-            <Typography variant="h5" sx={{ color: "text.secondary", fontWeight: 600 }}>Newsletter</Typography>
+            <Typography variant="h5" sx={{ color: colors.primary[500], fontWeight: 600 }}>Newsletter</Typography>
             <Typography component={"p"} sx={{color: "text.light" , marginTop: 1}}>Subsribe to our newsletter to get latest data</Typography>
             <form className='space-y-2 mt-5'>
               <input type='email' required placeholder='Email...' className='w-full max-w-md text-lg p-2 border rounded-xl'/>

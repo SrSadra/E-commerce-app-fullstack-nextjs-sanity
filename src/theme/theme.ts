@@ -133,15 +133,15 @@ export const token = (mode: PaletteMode) => ({
                 900: "#151632",
             },
             whiteAccent: {
-                100: "#000000", // pure black
-                200: "#141414",
-                300: "#1f1f1f",
-                400: "#2a2a2a",
-                500: "#333333",
-                600: "#4d4d4d",
-                700: "#666666",
-                800: "#808080",
-                900: "#999999",
+                900: "#ffffff",
+                800: "#f5f5f5",
+                700: "#ebebeb",
+                600: "#e0e0e0",
+                500: "#d6d6d6",
+                400: "#cccccc",
+                300: "#c2c2c2",
+                200: "#b8b8b8",
+                100: "#adadad",
             },
         }),
 });
@@ -157,8 +157,8 @@ export const getDesignToken = (mode: PaletteMode) => {
                 primary: { main: colors.primary[400], secondary: colors.grey[100] },
                 divider: colors.primary[200],
                 text: {
-                    primary: colors.whiteAccent[100],
-                    secondary: colors.primary[400],
+                    primary: colors.grey[100],
+                    secondary: colors.primary[500],
                     light: colors.grey[200]
                 },
                 button: {
@@ -169,8 +169,8 @@ export const getDesignToken = (mode: PaletteMode) => {
                     primary: { main: colors.primary[600], secondary: colors.grey[300] },
                     divider: colors.grey[100],
                 text: {
-                    primary: colors.grey[900],
-                    secondary: colors.grey[900],
+                    primary: colors.grey[100],
+                    secondary: colors.primary[500],
                     light: colors.grey[500]
                     },
                     button: {
