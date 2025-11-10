@@ -1,6 +1,7 @@
 "use client";
 
 import { getQueryClient } from '@/lib/queryClient';
+// import { ThemeContextProvider } from '@/theme/ThemeContextProvider';
 import { QueryClientProvider } from '@tanstack/react-query'
 import React, { useEffect } from 'react'
 
@@ -30,7 +31,7 @@ const Providers = ({ children }: Readonly<{
     const queryClient = getQueryClient();
   return (
     <QueryClientProvider client={queryClient}>
-          {children}
+        {children}
     </QueryClientProvider>
   )
 }

@@ -13,12 +13,12 @@ const Cartpage = () => {
 
   return (
     <div className='pb-52 md:pb-40 md:mt-20 mt-10'>
-      {isSignedIn && (<>
+      {isSignedIn ? (<>
         <CartChecklist />
       </>) 
-      // : (
-      //     <NoAccess />
-      // )
+      : (
+          <NoAccess />
+      )
       }
     </div>
   )

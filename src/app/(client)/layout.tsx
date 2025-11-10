@@ -40,7 +40,7 @@ export default function RootLayout({
           <OfflineIndicator />
           <GlobalAlert />
         </ClerkProvider>
-      </ThemeContextProvider>
+        </ThemeContextProvider>
     </Providers>
   );
 }

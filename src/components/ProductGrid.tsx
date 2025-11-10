@@ -29,7 +29,7 @@ const ProductGrid = () => {
     const { isLoading, error, isError, data } = useQuery<Product[]>({
         queryKey: ["products", selectedTab],
         queryFn: () => fetchCategoriesData(selectedTab),
-        staleTime: 2000
+        // staleTime: 2000
     });
 
     const itemsPerRow = 5;

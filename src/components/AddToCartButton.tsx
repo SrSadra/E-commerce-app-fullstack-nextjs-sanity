@@ -12,7 +12,7 @@ type Props = {
     product: Product,
     hovered: boolean,
 }
-const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDivElement>) => {
+const AddToCartButton = ({ product, hovered, className }: Props & HtmlHTMLAttributes<HTMLDivElement>) => {
     const isOutStock = product.stock === 0;
     const [isAdded, setIsAdded] = useState(false);
     // const [sumPrice, setSumPrice] = useState<number>(0);
@@ -63,7 +63,7 @@ const AddToCartButton = ({ product, hovered }: Props & HtmlHTMLAttributes<HTMLDi
     return (
         <>
             {!isAdded ? (
-                <Button disabled={isOutStock} className='flex flex-row mb-2 mx-5' sx={{ backgroundColor: colors.teal[300], color: "text.primary" }} onClick={handleAddToCart}>
+                <Button disabled={isOutStock} className='flex flex-row mb-2 mx-5' sx={{ backgroundColor: colors.teal[300], color: "text.primary" , width: "100%" }} onClick={handleAddToCart}>
                     <ShoppingBag />
                     {isOutStock ? "Not Available" : "Buy"}
                 </Button>

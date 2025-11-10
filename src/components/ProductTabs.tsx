@@ -1,3 +1,5 @@
+"use client";
+
 import { categoriesData } from '@/constants/footerList'
 import { productVariants } from '@/constants/products'
 import { Button } from '@mui/material'

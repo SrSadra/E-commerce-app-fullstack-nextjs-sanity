@@ -1,3 +1,5 @@
+"use client";
+
 import React, { HtmlHTMLAttributes } from 'react'
 import { AnimatePresence, motion } from "motion/react"
 

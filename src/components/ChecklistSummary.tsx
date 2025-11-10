@@ -7,6 +7,7 @@ import { token } from '@/theme/theme';
 import { Button, Card, CardContent, CardHeader, Divider, FormControlLabel, Radio, RadioGroup, useTheme } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import React from 'react'
+import AddressLoadingSkleton from './AddressLoadingSkleton';
 
 const ChecklistSummary = () => {
   const { getSubTotalPrice, getTotalPrice } = useBoundStore();
@@ -25,7 +26,7 @@ const ChecklistSummary = () => {
     <>
       <div> {/* medium and up view */}
         <div className='md:col-span-1'>
-          <div className='hidden md:inline-block w-full rounded-xl p-6' style={{backgroundColor: colors.grey[800]}}>
+          <div className='hidden md:inline-block w-full rounded-xl p-6' style={{ backgroundColor: colors.grey[800] }}>
             <h2 className='font-semibold text-2xl mb-2' style={{color: colors.primary[300]}}>Order summary</h2>
             <div className='space-y-2'>
               <div className='flex items-center justify-between'>
@@ -58,6 +59,9 @@ const ChecklistSummary = () => {
             </div>
           </div>
         </div>
+        {isLoading && (<div className='mt-2'>
+          <AddressLoadingSkleton />
+        </div>)}
         {data && (
           <div className='mt-2 '> {/* adress selection  skleton should be added*/}
             <Card sx={{borderRadius: 3}}>
@@ -90,9 +94,38 @@ const ChecklistSummary = () => {
         </div>
         )} 
       </div>
-      <div className='md:hidden fixed bottom-0 left-0 w-full py-2' style={{ backgroundColor: colors.grey[500] }}> {/*mobile view */}
+      <div className='md:hidden fixed bottom-0 left-0 w-full py-2 px-10' style={{ backgroundColor: colors.grey[500] }}> {/*mobile view */}
         <div>
-          <h2>Order Summary</h2>
+          <h2 className='font-semibold text-2xl mb-2' style={{ color: colors.primary[300] }}>Order Summary</h2>
+          <div className='space-y-2'>
+            <div className='flex items-center justify-between'>
+              <span>Total </span>
+              <p>{PriceFormatter(getSubTotalPrice())}</p>
+            </div>
+            <div className='flex items-center justify-between'>
+              <span>Discount </span>
+              <p>{PriceFormatter(getSubTotalPrice() - getTotalPrice())}</p>
+            </div>
+            <Divider />
+            <div className='flex items-center justify-between my-4 font-bold lg:text-xl text-lg'>
+              <span>Checkout Price </span>
+              <p>{PriceFormatter(getTotalPrice())}</p>
+            </div>
+            <Button
+              variant="contained"
+              className="w-full"
+              sx={{
+                borderRadius: 2,
+                fontSize: {
+                  sm: 18, // small screen
+                  md: 22, // medium screen
+                  lg: 30, // large screen
+                },
+              }}
+            >
+              {"Purchase"}
+            </Button>
+          </div>
         </div>
       </div>
     </>
